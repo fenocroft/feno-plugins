@@ -20,6 +20,7 @@ estimated_schema_tokens = 1
 
 [distribution]
 kind = "native_binary"
+oci_repository = "ghcr.io/fenocroft/feno-mcp-telegram"
 pending_first_release = true
 binary_name = "feno-mcp-telegram"
 apt_package = "feno-mcp-telegram"

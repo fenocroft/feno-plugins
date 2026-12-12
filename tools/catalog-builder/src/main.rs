@@ -39,6 +39,15 @@ fn validate_manifest(v: &Value, tier: &str, filename: &str) -> Result<()> {
     }
     let d = &v["distribution"];
     let pending = d["pending_first_release"].as_bool().unwrap();
+    let official_image = format!("ghcr.io/fenocroft/feno-mcp-{id}");
+    if let Some(repo) = d["oci_repository"].as_str() {
+        if tier != "official" || d["kind"] != "native_binary" || repo != official_image {
+            return Err("oci_repository must match the official native plugin repository".into());
+        }
+        if !pending && d["oci_image"].as_str().is_none() {
+            return Err("dual releases require a pinned multi-architecture oci_image".into());
+        }
+    }
     let pinned = |s: &str| {
         s.len() == 64
             && s.bytes()
@@ -53,6 +62,12 @@ fn validate_manifest(v: &Value, tier: &str, filename: &str) -> Result<()> {
         }
     }
     if let Some(image) = d["oci_image"].as_str() {
+        if d["kind"] == "remote_http" {
+            return Err("remote HTTP plugins cannot advertise a local image".into());
+        }
+        if tier == "official" && !image.starts_with(&format!("{official_image}@sha256:")) {
+            return Err("official image must match the plugin's GHCR repository".into());
+        }
         if !image
             .rsplit_once("@sha256:")
             .is_some_and(|(name, hash)| !name.is_empty() && pinned(hash))
@@ -100,8 +115,7 @@ fn validate_manifest(v: &Value, tier: &str, filename: &str) -> Result<()> {
     Ok(())
 }
 
-// Use Python's JSON encoder, like the release helper: float formatting and
-// Unicode handling can otherwise differ from serde_json's encoder.
+// Measure compact JSON just as the release helper does.
 fn audit_snapshot(v: &Value, text: &str) -> Result<()> {
     let snapshot: Value =
         serde_json::from_str(text).map_err(|e| format!("invalid snapshot: {e}"))?;
@@ -370,6 +384,32 @@ mod tests {
         assert!(audit_snapshot(&v, ro).is_ok());
         assert!(audit_snapshot(&v, r#"[{"name":"get_x"}]"#).is_err());
     }
+    #[test]
+    fn dual_release_needs_both_native_and_matching_oci_pins() {
+        let mut entry = sample();
+        set_metrics(&mut entry, tools());
+        let repo = "ghcr.io/fenocroft/feno-mcp-fixture";
+        entry["distribution"]["oci_repository"] = json!(repo);
+        let check = |v: &Value| validate_manifest(v, "official", "fixture");
+        assert!(check(&entry).is_err());
+        entry["distribution"]["pending_first_release"] = json!(true);
+        assert!(check(&entry).is_ok());
+        entry["distribution"]["pending_first_release"] = json!(false);
+        for pin in [
+            format!("{repo}:latest"),
+            format!("{repo}@sha256:{}", "0".repeat(64)),
+            format!("{repo}-other@sha256:{}", "a".repeat(64)),
+            format!("{repo}:v0.1.0@sha256:{}", "a".repeat(64)),
+        ] {
+            entry["distribution"]["oci_image"] = json!(pin);
+            assert!(check(&entry).is_err());
+        }
+        entry["distribution"]["oci_image"] = json!(format!("{repo}@sha256:{}", "a".repeat(64)));
+        assert!(check(&entry).is_ok());
+        entry["distribution"]["archives"] = json!({});
+        assert!(check(&entry).is_err());
+    }
+
     #[test]
     fn namespace_budget_and_pins() {
         let mut v = sample();

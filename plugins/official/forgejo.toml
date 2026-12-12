@@ -19,6 +19,7 @@ estimated_schema_tokens = 760
 
 [distribution]
 kind = "native_binary"
+oci_repository = "ghcr.io/fenocroft/feno-mcp-forgejo"
 pending_first_release = true
 binary_name = "feno-mcp-forgejo"
 apt_package = "feno-mcp-forgejo"

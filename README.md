@@ -5,3 +5,47 @@ Run `cargo test --locked`, `cargo run --locked -p catalog-builder -- validate`, 
 `distribution.pending_first_release = true` means the listing is for discovery only. A version alone does not make it installable. First-party releases submit both architecture-specific SHA-256 pins and [measured schemas](schemas/tools/FORMAT.md) via the reusable release workflow. Review the preset against the implementation: only named read-only tools may be autonomous, and mutations require approval or denial. Reserved `feno_chat.*` tools are called by the orchestrator and excluded from model context costs. Third-party candidates require independent vetting and digest-pinned artifacts before activation.
 
 The schema checks structure; the builder also checks directory/ID consistency, unique IDs, official namespace and budget, pins, runtime isolation warnings, and release completeness. The publisher regenerates the index, commits changes, and sends `catalog-updated` to `fenocroft/fenocroft.github.io` using the `FENOCROFT_PAGES_DISPATCH_TOKEN` repository secret, which needs dispatch access to that repository.
+
+## Native and container delivery
+
+Discord, Slack, Telegram, WhatsApp (WAHA), Matrix, ntfy, GitHub, Forgejo, GitLab, Linear and Sentry support both native execution and a non-root Linux container. `systemd` and `containers` are native-only because their tools inspect host services or a container engine socket. No connector needs access to a Croft sandbox.
+
+### Build a connector now
+
+For a pending listing, clone its repository and build locally. For example:
+
+```sh
+git clone https://github.com/fenocroft/feno-mcp-github.git
+cd feno-mcp-github
+podman build -t localhost/feno-mcp-github:local .
+podman run --rm --network=none localhost/feno-mcp-github:local --tools-json
+```
+
+Docker works with the same Dockerfile. For an MCP client, run the image with `-i`, without `-t` or a published port. In `fenod.toml` the local image can be used as follows:
+
+```toml
+[mcp_plugins.github]
+transport = "stdio"
+command = "podman"
+args = ["run", "--rm", "-i", "--pull=never", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--http-proxy=false", "--env=GITHUB_TOKEN", "localhost/feno-mcp-github:local"]
+env_passthrough = ["PATH", "HOME", "XDG_RUNTIME_DIR", "XDG_CONFIG_HOME", "XDG_DATA_HOME"]
+env_from_host = { GITHUB_TOKEN = "FENO_GITHUB_TOKEN" }
+```
+
+Build the image as the daemon user. Set `FENO_GITHUB_TOKEN` for the daemon, attach `github` to the agent with its normal approval policy, and restart `fenod`. Only explicitly forwarded variables enter the container. Use endpoints reachable from its network; `localhost` refers to the connector itself.
+
+### Install a published release
+
+When `feno plugin info github` lists a digest-pinned `oci_image`, choose one installation:
+
+```sh
+# Rootless Podman
+feno plugin install github --method container
+feno plugin enable github --agent core-maintainer --method container
+
+# Or a native executable
+feno plugin install github --method binary
+feno plugin enable github --agent core-maintainer --method binary
+```
+
+The same plugin ID, MCP schemas and policy apply in both modes. A plugin definition is shared by attached agents. Native-only clients can continue using `kind = "native_binary"` and the archive pins. `oci_repository` advertises the additional build option, not a pull target. The release workflow records `oci_image` as `ghcr.io/fenocroft/feno-mcp-<id>@sha256:<index-digest>` to select the correct Linux amd64 or arm64 image. Make the GHCR package public before merging the first catalog PR for public use.
