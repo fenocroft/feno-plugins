@@ -15,6 +15,8 @@ supports_live_edits = false
 events = []
 chat_platform = "whatsapp"
 mcp_protocol = "2026-07-28"
+tool_count = 0
+estimated_schema_tokens = 1
 
 [distribution]
 kind = "native_binary"

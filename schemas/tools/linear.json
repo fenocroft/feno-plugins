@@ -1,0 +1,134 @@
+[
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Get a Linear issue by identifier.",
+    "inputSchema": {
+      "properties": {
+        "identifier": {
+          "description": "Issue identifier, e.g. ENG-412",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier"
+      ],
+      "type": "object"
+    },
+    "name": "get_issue"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Search Linear issues.",
+    "inputSchema": {
+      "properties": {
+        "assignee": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "search_issues"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "List workflow states for a team.",
+    "inputSchema": {
+      "properties": {
+        "team": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "team"
+      ],
+      "type": "object"
+    },
+    "name": "list_workflow_states"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Post a comment to an issue.",
+    "inputSchema": {
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "issue_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "body"
+      ],
+      "type": "object"
+    },
+    "name": "post_comment"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Update an issue's workflow state.",
+    "inputSchema": {
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "state_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "state_id"
+      ],
+      "type": "object"
+    },
+    "name": "update_issue_state"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Attach a pull request link to an issue.",
+    "inputSchema": {
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "url",
+        "title"
+      ],
+      "type": "object"
+    },
+    "name": "attach_pr_link"
+  }
+]

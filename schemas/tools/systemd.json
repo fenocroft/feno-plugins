@@ -1,0 +1,140 @@
+[
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "pattern": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "system",
+            "user"
+          ],
+          "type": "string"
+        },
+        "state_filter": {
+          "enum": [
+            "failed",
+            "active",
+            "all"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "type": "object"
+    },
+    "name": "list_units"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "system",
+            "user"
+          ],
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "name": "unit_status"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "grep": {
+          "type": "string"
+        },
+        "lines": {
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "priority_max": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scope": {
+          "enum": [
+            "system",
+            "user"
+          ],
+          "type": "string"
+        },
+        "since": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "type": "object"
+    },
+    "name": "query_journal"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "host_pressure"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "system",
+            "user"
+          ],
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "name": "restart_unit"
+  }
+]

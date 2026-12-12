@@ -1,0 +1,122 @@
+[
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "List Sentry or GlitchTip issues.",
+    "inputSchema": {
+      "properties": {
+        "environment": {
+          "type": "string"
+        },
+        "limit": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "project": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "list_issues"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Get exception details, compact in-app stacktrace, and recent breadcrumbs.",
+    "inputSchema": {
+      "properties": {
+        "include_system_frames": {
+          "type": "boolean"
+        },
+        "issue_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_latest_event"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "List issue frequency and first/last seen timeline across releases.",
+    "inputSchema": {
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "limit": {
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "issue_id"
+      ],
+      "type": "object"
+    },
+    "name": "list_issue_hashes_or_events"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Update an issue status.",
+    "inputSchema": {
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "resolvedInNextRelease",
+            "ignored"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "status"
+      ],
+      "type": "object"
+    },
+    "name": "update_issue_status"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Add a note to an issue.",
+    "inputSchema": {
+      "properties": {
+        "issue_id": {
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 10000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_id",
+        "text"
+      ],
+      "type": "object"
+    },
+    "name": "post_issue_note"
+  }
+]

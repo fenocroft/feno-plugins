@@ -1,0 +1,92 @@
+[
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "List container status and ports.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "all": {
+          "type": "boolean"
+        },
+        "filter_name": {
+          "description": "Name glob",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "list_containers"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Inspect state, mounts, limits and redacted environment names.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "name_or_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name_or_id"
+      ],
+      "type": "object"
+    },
+    "name": "inspect_container"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Read up to 300 lines or 16 KiB of redacted logs.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "name_or_id": {
+          "type": "string"
+        },
+        "since": {
+          "description": "Unix timestamp or RFC 3339",
+          "type": "string"
+        },
+        "stderr_only": {
+          "type": "boolean"
+        },
+        "tail_lines": {
+          "maximum": 300,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name_or_id"
+      ],
+      "type": "object"
+    },
+    "name": "container_logs"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Restart an allowlisted container with fenod approval.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "name_or_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name_or_id"
+      ],
+      "type": "object"
+    },
+    "name": "restart_container"
+  }
+]

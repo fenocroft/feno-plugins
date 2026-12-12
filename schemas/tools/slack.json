@@ -1,0 +1,253 @@
+[
+  {
+    "description": "Post or update the run status",
+    "inputSchema": {
+      "$defs": {
+        "RunMode": {
+          "enum": [
+            "mutating",
+            "readonly"
+          ],
+          "type": "string"
+        }
+      },
+      "properties": {
+        "active_tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent_id": {
+          "type": "string"
+        },
+        "cache_hit_pct": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/RunMode"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "short_code": {
+          "type": "string"
+        },
+        "show_cancel_button": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string"
+        },
+        "status_msg_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "step_budget": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "step_current": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "thread_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "channel_id",
+        "run_id",
+        "short_code",
+        "agent_id",
+        "mode",
+        "state",
+        "goal",
+        "step_current",
+        "step_budget",
+        "cache_hit_pct",
+        "show_cancel_button"
+      ],
+      "title": "UpsertStatusArgs",
+      "type": "object"
+    },
+    "name": "feno_chat.upsert_status"
+  },
+  {
+    "description": "Prompt for tool approval",
+    "inputSchema": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "approval_id": {
+          "type": "string"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "diff_preview": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mention_actor_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "risk_summary": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "short_code": {
+          "type": "string"
+        },
+        "thread_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tool_args_preview": {
+          "type": "string"
+        },
+        "tool_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "run_id",
+        "short_code",
+        "approval_id",
+        "agent_id",
+        "tool_name",
+        "tool_args_preview",
+        "risk_summary"
+      ],
+      "title": "PromptApprovalArgs",
+      "type": "object"
+    },
+    "name": "feno_chat.prompt_approval"
+  },
+  {
+    "description": "Post the final run summary",
+    "inputSchema": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "short_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "status_msg_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary_markdown": {
+          "type": "string"
+        },
+        "thread_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "channel_id",
+        "run_id",
+        "short_code",
+        "agent_id",
+        "state",
+        "summary_markdown"
+      ],
+      "title": "FinishRunArgs",
+      "type": "object"
+    },
+    "name": "feno_chat.finish_run"
+  },
+  {
+    "description": "Acknowledge an inbound message",
+    "inputSchema": {
+      "properties": {
+        "channel_id": {
+          "type": "string"
+        },
+        "message_id": {
+          "type": "string"
+        },
+        "reaction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "message_id",
+        "reaction"
+      ],
+      "title": "AckInputArgs",
+      "type": "object"
+    },
+    "name": "feno_chat.ack_input"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Read messages in a Slack thread",
+    "inputSchema": {
+      "properties": {
+        "channel_id": {
+          "type": "string"
+        },
+        "limit": {
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "thread_ts": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "thread_ts"
+      ],
+      "type": "object"
+    },
+    "name": "read_thread"
+  }
+]

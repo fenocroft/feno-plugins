@@ -14,6 +14,8 @@ roles = ["tools", "mcp_events"]
 supports_live_edits = false
 events = ["unit.failed", "kernel.oom_kill", "disk.low_space"]
 mcp_protocol = "2026-07-28"
+tool_count = 5
+estimated_schema_tokens = 333
 
 [distribution]
 kind = "native_binary"

@@ -1,0 +1,142 @@
+[
+  {
+    "name": "feno_chat.upsert_status",
+    "description": "Create or update an append-only WhatsApp run status.",
+    "inputSchema": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "short_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "run_id",
+        "short_code",
+        "agent_id",
+        "mode",
+        "state",
+        "goal"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "feno_chat.prompt_approval",
+    "description": "Send an interactive WhatsApp approval request.",
+    "inputSchema": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "approval_id": {
+          "type": "string"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "risk_summary": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "short_code": {
+          "type": "string"
+        },
+        "tool_args_preview": {
+          "type": "string"
+        },
+        "tool_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "run_id",
+        "short_code",
+        "approval_id",
+        "agent_id",
+        "tool_name",
+        "tool_args_preview",
+        "risk_summary"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "feno_chat.finish_run",
+    "description": "Send the final run outcome.",
+    "inputSchema": {
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "channel_id": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "short_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "summary_markdown": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "run_id",
+        "short_code",
+        "agent_id",
+        "state",
+        "summary_markdown"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "feno_chat.ack_input",
+    "description": "React to an inbound WhatsApp message.",
+    "inputSchema": {
+      "properties": {
+        "channel_id": {
+          "type": "string"
+        },
+        "message_id": {
+          "type": "string"
+        },
+        "reaction": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "message_id",
+        "reaction"
+      ],
+      "type": "object"
+    }
+  }
+]

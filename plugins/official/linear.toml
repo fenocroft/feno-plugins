@@ -14,6 +14,8 @@ roles = ["tools", "mcp_events"]
 supports_live_edits = false
 events = ["issue.assigned", "issue.state_changed", "issue.comment_mention"]
 mcp_protocol = "2026-07-28"
+tool_count = 6
+estimated_schema_tokens = 378
 
 [distribution]
 kind = "native_binary"

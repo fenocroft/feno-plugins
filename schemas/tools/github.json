@@ -1,0 +1,284 @@
+[
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Read an issue.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "include_comments": {
+          "type": "boolean"
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "number"
+      ],
+      "type": "object"
+    },
+    "name": "get_issue"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Find up to 30 issues.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "assignee": {
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "search_issues"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Read a pull request.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "include_files": {
+          "type": "boolean"
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "number"
+      ],
+      "type": "object"
+    },
+    "name": "get_pr"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Unified diff; request lockfiles explicitly.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path_glob": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "number"
+      ],
+      "type": "object"
+    },
+    "name": "get_pr_diff"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Tail failing CI jobs.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "failed_only": {
+          "type": "boolean"
+        },
+        "ref_or_run_id": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "tail_lines": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "repo",
+        "ref_or_run_id"
+      ],
+      "type": "object"
+    },
+    "name": "get_ci_logs"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Comment on issue or PR.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "number",
+        "body"
+      ],
+      "type": "object"
+    },
+    "name": "post_comment"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Upsert PR by head and base.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "base": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "draft": {
+          "type": "boolean"
+        },
+        "head": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "head",
+        "base",
+        "title",
+        "body"
+      ],
+      "type": "object"
+    },
+    "name": "create_or_update_pr"
+  },
+  {
+    "annotations": {
+      "readOnlyHint": false
+    },
+    "description": "Review a specific commit.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "commit_sha": {
+          "type": "string"
+        },
+        "event": {
+          "enum": [
+            "COMMENT",
+            "APPROVE",
+            "REQUEST_CHANGES"
+          ],
+          "type": "string"
+        },
+        "inline_comments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "line": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "line",
+              "body"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "repo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "number",
+        "commit_sha",
+        "event",
+        "body"
+      ],
+      "type": "object"
+    },
+    "name": "submit_pr_review"
+  }
+]
