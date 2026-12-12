@@ -21,11 +21,19 @@ estimated_schema_tokens = 98
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-discord"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-discord"
 apt_package = "feno-mcp-discord"
 rpm_package = "feno-mcp-discord"
+oci_image = "ghcr.io/fenocroft/feno-mcp-discord@sha256:c759b9e71ea0c1a58a481b1984a316ac421d9e1f91a1847c0e94dbbb33a9a014"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-discord/releases/download/v0.1.0/feno-mcp-discord-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "4c8691aa104c962809f51c0608b4419902cbe5de6a219c70a8a16dd954edfad2"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-discord/releases/download/v0.1.0/feno-mcp-discord-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "99b3358d9d0babb03c4725c7df4a34f46c9524d60f3af6ec8986bfe052118880"
 [config_template]
 transport = "stdio"
 args = []

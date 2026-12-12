@@ -21,11 +21,19 @@ estimated_schema_tokens = 1
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-whatsapp"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-whatsapp"
 apt_package = "feno-mcp-whatsapp"
 rpm_package = "feno-mcp-whatsapp"
+oci_image = "ghcr.io/fenocroft/feno-mcp-whatsapp@sha256:aa818e071d910ccfb014e0ec923b0a565d043bd66af0be7b6598c45b4b7c78ee"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-whatsapp/releases/download/v0.1.0/feno-mcp-whatsapp-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "3d9b9c88c5daa27f01d97a55acea726caf5dd1a04cc77ecfe0d93d5775db939e"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-whatsapp/releases/download/v0.1.0/feno-mcp-whatsapp-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "12508d26e64d4a4c10e100ff54b3e855ef69bb4ad6137b22ef246b3d145b04c8"
 [config_template]
 transport = "stdio"
 args = []

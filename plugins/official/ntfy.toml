@@ -21,11 +21,19 @@ estimated_schema_tokens = 1
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-ntfy"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-ntfy"
 apt_package = "feno-mcp-ntfy"
 rpm_package = "feno-mcp-ntfy"
+oci_image = "ghcr.io/fenocroft/feno-mcp-ntfy@sha256:d32955c59c37f6fac2ccc90138d04a736fe97b327df70e43b60102e0bd979438"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-ntfy/releases/download/v0.1.0/feno-mcp-ntfy-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "ba19dc07f18015b890550e82b47e608c61b5992ea46e7780f902e684221e3865"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-ntfy/releases/download/v0.1.0/feno-mcp-ntfy-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "9f6ce0bff444abf3cb1d88250a3f535dad394fc1e0fd01bcdd8a3e8e3c621fbe"
 [config_template]
 transport = "stdio"
 args = []

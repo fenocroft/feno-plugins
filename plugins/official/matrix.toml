@@ -21,11 +21,19 @@ estimated_schema_tokens = 1
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-matrix"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-matrix"
 apt_package = "feno-mcp-matrix"
 rpm_package = "feno-mcp-matrix"
+oci_image = "ghcr.io/fenocroft/feno-mcp-matrix@sha256:2e1fdfdca38409e15930ce4a2096a5009b298a3e1809ea235cb77937c6f7f0b9"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-matrix/releases/download/v0.1.0/feno-mcp-matrix-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "7c215b851b712d046e7a44abe802d0a4b1075ae5edaeaf600670199a9d68e2c7"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-matrix/releases/download/v0.1.0/feno-mcp-matrix-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "2ae1f910be91e80f56a7e71138cd19aff6d901f2000780cf31033fdef0d70628"
 [config_template]
 transport = "stdio"
 args = []

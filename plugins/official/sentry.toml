@@ -20,11 +20,19 @@ estimated_schema_tokens = 364
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-sentry"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-sentry"
 apt_package = "feno-mcp-sentry"
 rpm_package = "feno-mcp-sentry"
+oci_image = "ghcr.io/fenocroft/feno-mcp-sentry@sha256:cfc768ff4b7564804a64d9ee750236dd8124d34528bb97644d57a76808977b46"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-sentry/releases/download/v0.1.0/feno-mcp-sentry-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "7aede64ba8241a8c7fb4a0c077a7ca67fd4575def6be19ee610b6e91f3daae3f"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-sentry/releases/download/v0.1.0/feno-mcp-sentry-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "d776653f1688c67ee9aa5d246372cfa8fec604677ed885f4e320241b612ca891"
 [config_template]
 transport = "stdio"
 args = []

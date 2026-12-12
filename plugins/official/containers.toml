@@ -19,11 +19,18 @@ estimated_schema_tokens = 313
 
 [distribution]
 kind = "native_binary"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-containers"
 apt_package = "feno-mcp-containers"
 rpm_package = "feno-mcp-containers"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-containers/releases/download/v0.1.0/feno-mcp-containers-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "ea5ae2d5107e680c5d9851a7e30f4a5b9df53cb8a2b193de4f5f7bb5156ab61f"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-containers/releases/download/v0.1.0/feno-mcp-containers-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "43c917f851c015e348a613146a6c827e1de89f2166bf562adc2f9ba87116f534"
 [config_template]
 transport = "stdio"
 args = []

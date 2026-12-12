@@ -21,11 +21,19 @@ estimated_schema_tokens = 1
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-telegram"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-telegram"
 apt_package = "feno-mcp-telegram"
 rpm_package = "feno-mcp-telegram"
+oci_image = "ghcr.io/fenocroft/feno-mcp-telegram@sha256:b07b783261d4a352bec4a13db7332cd1efc2247c457ee6089c2fc05713d781da"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-telegram/releases/download/v0.1.0/feno-mcp-telegram-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "1069ae8c27ad294615a225fed78149737627c83f0a4a87f5b71aaf1d7d7b9cd2"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-telegram/releases/download/v0.1.0/feno-mcp-telegram-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "b5de2e4d5d0c3b044dee1775afd4a04c3d9130556bf49bc3e8f69534fb8a8407"
 [config_template]
 transport = "stdio"
 args = []

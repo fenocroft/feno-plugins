@@ -36,7 +36,18 @@ Build the image as the daemon user. Set `FENO_GITHUB_TOKEN` for the daemon, atta
 
 ### Install a published release
 
-When `feno plugin info github` lists a digest-pinned `oci_image`, choose one installation:
+The [v0.1.0 GitHub release](https://github.com/fenocroft/feno-mcp-github/releases/tag/v0.1.0) also provides OCI archives for use without GHCR access. In an empty directory on Linux, download the archive for your architecture, verify its checksum and load it:
+
+```sh
+file="feno-mcp-github-v0.1.0-$(uname -m).oci.tar"
+gh release download v0.1.0 -R fenocroft/feno-mcp-github -p "$file" -p SHA256SUMS
+awk -v file="$file" '$2 == file' SHA256SUMS | sha256sum -c - &&
+  podman load -i "$file"
+```
+
+Use the printed image ID in place of `localhost/feno-mcp-github:local` above. This is a local configuration, independent of the registry-based installer.
+
+The CLI container installer needs access to the pinned image on GHCR. If the package is private, authenticate with `podman login ghcr.io` as a user with package access, or use the archive above. Choose one installation:
 
 ```sh
 # Rootless Podman

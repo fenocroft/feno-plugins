@@ -20,11 +20,19 @@ estimated_schema_tokens = 760
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-forgejo"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-forgejo"
 apt_package = "feno-mcp-forgejo"
 rpm_package = "feno-mcp-forgejo"
+oci_image = "ghcr.io/fenocroft/feno-mcp-forgejo@sha256:7bf242d7e354ab52baa06dad1cdef3d9578e4e11d313f3cd8c7213f25baa37af"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-forgejo/releases/download/v0.1.0/feno-mcp-forgejo-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "c55614f4489cc56243d249fa255e293a9e1ce8f836d1f9c862b74ff84060b0d8"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-forgejo/releases/download/v0.1.0/feno-mcp-forgejo-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "e26ce90e557de513a03b21d53b567631c113c8aa17516b180c45600b7b2f6217"
 [config_template]
 transport = "stdio"
 args = []

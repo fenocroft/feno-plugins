@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T23:58:28-05:00",
+  "generated_at": "2026-12-12T05:25:34Z",
   "plugins": [
     {
       "capabilities": {
@@ -113,9 +113,19 @@
       "description": "Scoped Podman and Docker container health monitoring and logs.",
       "distribution": {
         "apt_package": "feno-mcp-containers",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "43c917f851c015e348a613146a6c827e1de89f2166bf562adc2f9ba87116f534",
+            "url": "https://github.com/fenocroft/feno-mcp-containers/releases/download/v0.1.0/feno-mcp-containers-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "ea5ae2d5107e680c5d9851a7e30f4a5b9df53cb8a2b193de4f5f7bb5156ab61f",
+            "url": "https://github.com/fenocroft/feno-mcp-containers/releases/download/v0.1.0/feno-mcp-containers-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-containers",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-containers"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-containers",
@@ -207,10 +217,21 @@
       "description": "Discord Gateway ChatOps with threaded run status and approvals.",
       "distribution": {
         "apt_package": "feno-mcp-discord",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "99b3358d9d0babb03c4725c7df4a34f46c9524d60f3af6ec8986bfe052118880",
+            "url": "https://github.com/fenocroft/feno-mcp-discord/releases/download/v0.1.0/feno-mcp-discord-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "4c8691aa104c962809f51c0608b4419902cbe5de6a219c70a8a16dd954edfad2",
+            "url": "https://github.com/fenocroft/feno-mcp-discord/releases/download/v0.1.0/feno-mcp-discord-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-discord",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-discord@sha256:c759b9e71ea0c1a58a481b1984a316ac421d9e1f91a1847c0e94dbbb33a9a014",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-discord",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-discord"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-discord",
@@ -265,10 +286,21 @@
       "description": "Forgejo and Gitea issues, pull requests, reviews, CI logs and events.",
       "distribution": {
         "apt_package": "feno-mcp-forgejo",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "e26ce90e557de513a03b21d53b567631c113c8aa17516b180c45600b7b2f6217",
+            "url": "https://github.com/fenocroft/feno-mcp-forgejo/releases/download/v0.1.0/feno-mcp-forgejo-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "c55614f4489cc56243d249fa255e293a9e1ce8f836d1f9c862b74ff84060b0d8",
+            "url": "https://github.com/fenocroft/feno-mcp-forgejo/releases/download/v0.1.0/feno-mcp-forgejo-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-forgejo",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-forgejo@sha256:7bf242d7e354ab52baa06dad1cdef3d9578e4e11d313f3cd8c7213f25baa37af",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-forgejo",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-forgejo"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-forgejo",
@@ -335,10 +367,21 @@
       "description": "GitHub issues, pull requests, reviews, Actions logs and events.",
       "distribution": {
         "apt_package": "feno-mcp-github",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "f1a10690711917f578a9f186579c9430fe2773686fba16dfdfed31dbc2c69221",
+            "url": "https://github.com/fenocroft/feno-mcp-github/releases/download/v0.1.0/feno-mcp-github-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "7fd62fafbdd2d2815eb976cc21e95bebeabbae7dd6a0b830dd8ef7222d570991",
+            "url": "https://github.com/fenocroft/feno-mcp-github/releases/download/v0.1.0/feno-mcp-github-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-github",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-github@sha256:f10ac0685025892bea55e91002f025c7f3d29c8fb56971ac43c462d7033c4ea0",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-github",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-github"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-github",
@@ -403,10 +446,21 @@
       "description": "GitLab issues, merge requests, reviews, pipeline logs and events.",
       "distribution": {
         "apt_package": "feno-mcp-gitlab",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "6e1222dc689354bf7342a5d1303e1a7babbcce0b181711536db25ca948b56952",
+            "url": "https://github.com/fenocroft/feno-mcp-gitlab/releases/download/v0.1.0/feno-mcp-gitlab-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "82725cce064b69237bf8ea2e12614c3aa2ac8c8f20fb425956e1ce2139863936",
+            "url": "https://github.com/fenocroft/feno-mcp-gitlab/releases/download/v0.1.0/feno-mcp-gitlab-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-gitlab",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-gitlab@sha256:276824eb0969bb459a59b9a069928c2f7048b336d028fa507dc13f3f2af20fac",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-gitlab",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-gitlab"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-gitlab",
@@ -512,10 +566,21 @@
       "description": "Linear issue tracking, workflow updates and events.",
       "distribution": {
         "apt_package": "feno-mcp-linear",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "e3d0c33d32b648f689b3294e1000492b10774c9330e19195cbe844b03a04bbb5",
+            "url": "https://github.com/fenocroft/feno-mcp-linear/releases/download/v0.1.0/feno-mcp-linear-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "8e51fb7a82b038ac8ebf929152c5f2e66bb33090e52b306b508496c0030969e5",
+            "url": "https://github.com/fenocroft/feno-mcp-linear/releases/download/v0.1.0/feno-mcp-linear-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-linear",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-linear@sha256:259bd0f944f407d2a0eec198bfe3db124032ee37ff7b8e94e22f478b69c520f5",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-linear",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-linear"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-linear",
@@ -572,10 +637,21 @@
       "description": "Matrix ChatOps with threaded messages and reactions.",
       "distribution": {
         "apt_package": "feno-mcp-matrix",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "2ae1f910be91e80f56a7e71138cd19aff6d901f2000780cf31033fdef0d70628",
+            "url": "https://github.com/fenocroft/feno-mcp-matrix/releases/download/v0.1.0/feno-mcp-matrix-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "7c215b851b712d046e7a44abe802d0a4b1075ae5edaeaf600670199a9d68e2c7",
+            "url": "https://github.com/fenocroft/feno-mcp-matrix/releases/download/v0.1.0/feno-mcp-matrix-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-matrix",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-matrix@sha256:2e1fdfdca38409e15930ce4a2096a5009b298a3e1809ea235cb77937c6f7f0b9",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-matrix",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-matrix"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-matrix",
@@ -622,10 +698,21 @@
       "description": "Bidirectional ntfy notifications and approval actions.",
       "distribution": {
         "apt_package": "feno-mcp-ntfy",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "9f6ce0bff444abf3cb1d88250a3f535dad394fc1e0fd01bcdd8a3e8e3c621fbe",
+            "url": "https://github.com/fenocroft/feno-mcp-ntfy/releases/download/v0.1.0/feno-mcp-ntfy-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "ba19dc07f18015b890550e82b47e608c61b5992ea46e7780f902e684221e3865",
+            "url": "https://github.com/fenocroft/feno-mcp-ntfy/releases/download/v0.1.0/feno-mcp-ntfy-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-ntfy",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-ntfy@sha256:d32955c59c37f6fac2ccc90138d04a736fe97b327df70e43b60102e0bd979438",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-ntfy",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-ntfy"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-ntfy",
@@ -796,10 +883,21 @@
       "description": "Sentry and GlitchTip issue triage, exception summaries and events.",
       "distribution": {
         "apt_package": "feno-mcp-sentry",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "d776653f1688c67ee9aa5d246372cfa8fec604677ed885f4e320241b612ca891",
+            "url": "https://github.com/fenocroft/feno-mcp-sentry/releases/download/v0.1.0/feno-mcp-sentry-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "7aede64ba8241a8c7fb4a0c077a7ca67fd4575def6be19ee610b6e91f3daae3f",
+            "url": "https://github.com/fenocroft/feno-mcp-sentry/releases/download/v0.1.0/feno-mcp-sentry-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-sentry",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-sentry@sha256:cfc768ff4b7564804a64d9ee750236dd8124d34528bb97644d57a76808977b46",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-sentry",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-sentry"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-sentry",
@@ -855,10 +953,21 @@
       "description": "Slack Socket Mode ChatOps with threaded run status and approvals.",
       "distribution": {
         "apt_package": "feno-mcp-slack",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "6beabf79c5b49e815a76d27074067a4f664432f18f9a84b6588534c2e499d0e7",
+            "url": "https://github.com/fenocroft/feno-mcp-slack/releases/download/v0.1.0/feno-mcp-slack-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "13f60a47834d3883330bedfa2cdf7eb3b755951aea7010a83c228ea6a4e1003f",
+            "url": "https://github.com/fenocroft/feno-mcp-slack/releases/download/v0.1.0/feno-mcp-slack-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-slack",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-slack@sha256:9ef0e2ef75b3081eb894872e93123be863b80facf466872b3f2449fcdb1a5583",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-slack",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-slack"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-slack",
@@ -912,9 +1021,19 @@
       "description": "Scoped systemd service monitoring, journal queries and host pressure.",
       "distribution": {
         "apt_package": "feno-mcp-systemd",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "cf87737edca7ece027ecf62f236dd0413b4e4a8c3645410f6eafb778e74d04bd",
+            "url": "https://github.com/fenocroft/feno-mcp-systemd/releases/download/v0.1.0/feno-mcp-systemd-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "4efe001bf220cffed27b2a753a609946ced03519a0a2a9baae665828c19583f4",
+            "url": "https://github.com/fenocroft/feno-mcp-systemd/releases/download/v0.1.0/feno-mcp-systemd-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-systemd",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-systemd"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-systemd",
@@ -969,10 +1088,21 @@
       "description": "Telegram ChatOps over outbound long polling.",
       "distribution": {
         "apt_package": "feno-mcp-telegram",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "b5de2e4d5d0c3b044dee1775afd4a04c3d9130556bf49bc3e8f69534fb8a8407",
+            "url": "https://github.com/fenocroft/feno-mcp-telegram/releases/download/v0.1.0/feno-mcp-telegram-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "1069ae8c27ad294615a225fed78149737627c83f0a4a87f5b71aaf1d7d7b9cd2",
+            "url": "https://github.com/fenocroft/feno-mcp-telegram/releases/download/v0.1.0/feno-mcp-telegram-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-telegram",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-telegram@sha256:b07b783261d4a352bec4a13db7332cd1efc2247c457ee6089c2fc05713d781da",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-telegram",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-telegram"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-telegram",
@@ -1017,10 +1147,21 @@
       "description": "WhatsApp ChatOps through WAHA or the Meta Cloud API.",
       "distribution": {
         "apt_package": "feno-mcp-whatsapp",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "12508d26e64d4a4c10e100ff54b3e855ef69bb4ad6137b22ef246b3d145b04c8",
+            "url": "https://github.com/fenocroft/feno-mcp-whatsapp/releases/download/v0.1.0/feno-mcp-whatsapp-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "3d9b9c88c5daa27f01d97a55acea726caf5dd1a04cc77ecfe0d93d5775db939e",
+            "url": "https://github.com/fenocroft/feno-mcp-whatsapp/releases/download/v0.1.0/feno-mcp-whatsapp-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-whatsapp",
         "kind": "native_binary",
+        "oci_image": "ghcr.io/fenocroft/feno-mcp-whatsapp@sha256:aa818e071d910ccfb014e0ec923b0a565d043bd66af0be7b6598c45b4b7c78ee",
         "oci_repository": "ghcr.io/fenocroft/feno-mcp-whatsapp",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-whatsapp"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-whatsapp",

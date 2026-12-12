@@ -20,11 +20,19 @@ estimated_schema_tokens = 760
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-gitlab"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-gitlab"
 apt_package = "feno-mcp-gitlab"
 rpm_package = "feno-mcp-gitlab"
+oci_image = "ghcr.io/fenocroft/feno-mcp-gitlab@sha256:276824eb0969bb459a59b9a069928c2f7048b336d028fa507dc13f3f2af20fac"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-gitlab/releases/download/v0.1.0/feno-mcp-gitlab-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "82725cce064b69237bf8ea2e12614c3aa2ac8c8f20fb425956e1ce2139863936"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-gitlab/releases/download/v0.1.0/feno-mcp-gitlab-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "6e1222dc689354bf7342a5d1303e1a7babbcce0b181711536db25ca948b56952"
 [config_template]
 transport = "stdio"
 args = []

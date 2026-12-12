@@ -20,11 +20,19 @@ estimated_schema_tokens = 378
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-linear"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-linear"
 apt_package = "feno-mcp-linear"
 rpm_package = "feno-mcp-linear"
+oci_image = "ghcr.io/fenocroft/feno-mcp-linear@sha256:259bd0f944f407d2a0eec198bfe3db124032ee37ff7b8e94e22f478b69c520f5"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-linear/releases/download/v0.1.0/feno-mcp-linear-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "8e51fb7a82b038ac8ebf929152c5f2e66bb33090e52b306b508496c0030969e5"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-linear/releases/download/v0.1.0/feno-mcp-linear-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "e3d0c33d32b648f689b3294e1000492b10774c9330e19195cbe844b03a04bbb5"
 [config_template]
 transport = "stdio"
 args = []

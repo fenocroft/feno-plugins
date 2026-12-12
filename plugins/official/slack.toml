@@ -21,11 +21,19 @@ estimated_schema_tokens = 77
 [distribution]
 kind = "native_binary"
 oci_repository = "ghcr.io/fenocroft/feno-mcp-slack"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-slack"
 apt_package = "feno-mcp-slack"
 rpm_package = "feno-mcp-slack"
+oci_image = "ghcr.io/fenocroft/feno-mcp-slack@sha256:9ef0e2ef75b3081eb894872e93123be863b80facf466872b3f2449fcdb1a5583"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-slack/releases/download/v0.1.0/feno-mcp-slack-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "13f60a47834d3883330bedfa2cdf7eb3b755951aea7010a83c228ea6a4e1003f"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-slack/releases/download/v0.1.0/feno-mcp-slack-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "6beabf79c5b49e815a76d27074067a4f664432f18f9a84b6588534c2e499d0e7"
 [config_template]
 transport = "stdio"
 args = []
