@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object", "additionalProperties": false,
+  "required": ["plugin", "capabilities", "distribution", "config_template", "policy_preset"],
+  "properties": {
+    "plugin": {"type":"object", "additionalProperties":false, "required":["id","name","tier","description","categories"], "properties": {
+      "id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{1,31}$"}, "name":{"type":"string","minLength":1}, "tier":{"enum":["official","verified","community"]}, "repo_slug":{"type":"string"}, "homepage":{"type":"string","pattern":"^https://"}, "version":{"type":"string","minLength":1}, "license":{"type":"string","minLength":1}, "description":{"type":"string","minLength":1}, "categories":{"$ref":"#/definitions/strings"}
+    }},
+    "capabilities":{"type":"object","additionalProperties":false,"required":["roles","supports_live_edits","events"],"properties":{
+      "mcp_protocol":{"enum":["2026-07-28","2025-03-26","2024-11-05"]}, "roles":{"type":"array","uniqueItems":true,"items":{"enum":["tools","feno_chat","mcp_events"]}}, "chat_platform":{"type":"string"}, "supports_live_edits":{"type":"boolean"}, "tool_count":{"type":"integer","minimum":0}, "estimated_schema_tokens":{"type":"integer","minimum":0}, "events":{"$ref":"#/definitions/strings"}
+    }},
+    "distribution":{"type":"object","additionalProperties":false,"required":["kind","pending_first_release"],"properties":{
+      "kind":{"enum":["native_binary","container_stdio","remote_http"]}, "pending_first_release":{"type":"boolean"}, "binary_name":{"type":"string","pattern":"^[a-zA-Z0-9_-]+$"}, "apt_package":{"type":"string"}, "rpm_package":{"type":"string"}, "oci_image":{"type":"string"}, "container_args":{"$ref":"#/definitions/strings"}, "host_runtime_warning":{"type":"boolean"}, "url":{"type":"string","pattern":"^https://"}, "archives":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["url","sha256"],"properties":{"url":{"type":"string","pattern":"^https://"},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}}}
+    }},
+    "config_template":{"type":"object","additionalProperties":false,"required":["transport","args","env_passthrough","required_host_env"],"properties":{"transport":{"enum":["stdio","http"]},"command":{"type":"string"},"args":{"$ref":"#/definitions/strings"},"env_passthrough":{"$ref":"#/definitions/strings"},"required_host_env":{"type":"object","additionalProperties":{"type":"string"}}}},
+    "policy_preset":{"type":"object","additionalProperties":false,"required":["readonly_tools","autonomous","require_approval","deny"],"properties":{"readonly_tools":{"$ref":"#/definitions/strings"},"autonomous":{"$ref":"#/definitions/strings"},"require_approval":{"$ref":"#/definitions/strings"},"deny":{"$ref":"#/definitions/strings"}}}
+  },
+  "definitions":{"strings":{"type":"array","uniqueItems":true,"items":{"type":"string"}}}
+}

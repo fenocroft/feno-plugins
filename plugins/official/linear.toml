@@ -1,0 +1,35 @@
+[plugin]
+id = "linear"
+name = "Linear"
+tier = "official"
+repo_slug = "fenocroft/feno-mcp-linear"
+homepage = "https://github.com/fenocroft/feno-mcp-linear"
+description = "Linear issue tracking, workflow updates and events."
+categories = ["issue-tracker"]
+license = "Apache-2.0"
+version = "0.1.0"
+
+[capabilities]
+roles = ["tools", "mcp_events"]
+supports_live_edits = false
+events = ["issue.assigned", "issue.state_changed", "issue.comment_mention"]
+mcp_protocol = "2026-07-28"
+
+[distribution]
+kind = "native_binary"
+pending_first_release = true
+binary_name = "feno-mcp-linear"
+apt_package = "feno-mcp-linear"
+rpm_package = "feno-mcp-linear"
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { LINEAR_API_KEY = "FENO_LINEAR_API_KEY" }
+
+[policy_preset]
+readonly_tools = ["get_issue", "search_issues", "list_workflow_states"]
+autonomous = ["mcp.linear.get_issue", "mcp.linear.search_issues", "mcp.linear.list_workflow_states"]
+require_approval = ["mcp.linear.post_comment", "mcp.linear.update_issue_state", "mcp.linear.attach_pr_link"]
+deny = []

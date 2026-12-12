@@ -1,0 +1,35 @@
+[plugin]
+id = "github"
+name = "GitHub"
+tier = "official"
+repo_slug = "fenocroft/feno-mcp-github"
+homepage = "https://github.com/fenocroft/feno-mcp-github"
+description = "GitHub issues, pull requests, reviews, Actions logs and events."
+categories = ["git-forge", "issue-tracker", "ci"]
+license = "Apache-2.0"
+version = "0.1.0"
+
+[capabilities]
+roles = ["tools", "mcp_events"]
+supports_live_edits = false
+events = ["issue.labeled", "issue.assigned", "pull_request.updated", "pull_request.review_submitted", "workflow_run.completed"]
+mcp_protocol = "2026-07-28"
+
+[distribution]
+kind = "native_binary"
+pending_first_release = true
+binary_name = "feno-mcp-github"
+apt_package = "feno-mcp-github"
+rpm_package = "feno-mcp-github"
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { GITHUB_TOKEN = "FENO_GITHUB_TOKEN" }
+
+[policy_preset]
+readonly_tools = ["get_issue", "search_issues", "get_pr", "get_pr_diff", "get_ci_logs"]
+autonomous = ["mcp.github.get_issue", "mcp.github.search_issues", "mcp.github.get_pr", "mcp.github.get_pr_diff", "mcp.github.get_ci_logs"]
+require_approval = ["mcp.github.post_comment", "mcp.github.create_or_update_pr", "mcp.github.submit_pr_review"]
+deny = []

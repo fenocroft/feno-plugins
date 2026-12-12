@@ -1,0 +1,31 @@
+# Candidate only: upstream identity is informational, not a vetted or pinned release.
+[plugin]
+id = "postgres-readonly"
+name = "Postgres MCP (restricted)"
+tier = "verified"
+homepage = "https://github.com/crystaldba/postgres-mcp"
+license = "MIT"
+description = "Inspect PostgreSQL health and run queries in restricted mode; use a least-privilege database role."
+categories = ["database", "postgres"]
+
+[capabilities]
+roles = ["tools"]
+supports_live_edits = false
+events = []
+
+[distribution]
+kind = "container_stdio"
+pending_first_release = true
+container_args = ["--access-mode=restricted"]
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { DATABASE_URI = "DATABASE_URI" }
+
+[policy_preset]
+readonly_tools = []
+autonomous = []
+require_approval = ["mcp.postgres-readonly.*"]
+deny = []

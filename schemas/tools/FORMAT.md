@@ -1,0 +1,7 @@
+# Official tool snapshots
+
+Save the complete raw JSON array emitted by the release binary's `--tools-json` to `schemas/tools/<id>.json`. Each entry must be an object with a unique, nonempty `name` string and an `inputSchema` object; retain full schemas, descriptions, annotations and all other fields. Include `feno_chat.*` definitions in the snapshot. `[]` is valid. Do not wrap the array in `{ "tools": ... }`.
+
+The audit excludes names starting `feno_chat.` from both metrics and policy checks. For the remaining array, serialize compact UTF-8 JSON and calculate `(len(bytes) + 3) // 4`. Thus an empty visible array has zero tools and one estimated token. Set the manifest's `tool_count` and `estimated_schema_tokens` to these measured values. The release helper also enforces per-server budgets. Tests use Python 3 as an independent check of release-helper compatibility.
+
+A snapshot is optional for pending official entries; once present it is audited immediately, and it is mandatory for released official entries. Visible tools lacking `annotations.readOnlyHint: true` are treated as mutating: they must match a namespaced `require_approval` or `deny` glob and must not match `readonly_tools` or `autonomous`. Autonomous tools must be read-only and match `readonly_tools`. The snapshot is evidence of the server's claimed annotations, not proof that an implementation is safe; review both before publishing.

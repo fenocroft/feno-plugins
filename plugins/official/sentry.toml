@@ -1,0 +1,35 @@
+[plugin]
+id = "sentry"
+name = "Sentry & GlitchTip"
+tier = "official"
+repo_slug = "fenocroft/feno-mcp-sentry"
+homepage = "https://github.com/fenocroft/feno-mcp-sentry"
+description = "Sentry and GlitchTip issue triage, exception summaries and events."
+categories = ["monitoring", "operations"]
+license = "Apache-2.0"
+version = "0.1.0"
+
+[capabilities]
+roles = ["tools", "mcp_events"]
+supports_live_edits = false
+events = ["issue.new", "issue.regression"]
+mcp_protocol = "2026-07-28"
+
+[distribution]
+kind = "native_binary"
+pending_first_release = true
+binary_name = "feno-mcp-sentry"
+apt_package = "feno-mcp-sentry"
+rpm_package = "feno-mcp-sentry"
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { SENTRY_AUTH_TOKEN = "FENO_SENTRY_AUTH_TOKEN", SENTRY_ORG = "FENO_SENTRY_ORG" }
+
+[policy_preset]
+readonly_tools = ["list_issues", "get_latest_event", "list_issue_hashes_or_events"]
+autonomous = ["mcp.sentry.list_issues", "mcp.sentry.get_latest_event", "mcp.sentry.list_issue_hashes_or_events"]
+require_approval = ["mcp.sentry.update_issue_status", "mcp.sentry.post_issue_note"]
+deny = []

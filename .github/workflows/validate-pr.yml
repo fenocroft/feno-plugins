@@ -1,0 +1,21 @@
+name: Validate catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+      - run: cargo run --locked -p catalog-builder -- validate
+      - run: cargo run --locked -p catalog-builder -- build
+      - name: Check reproducibility (publisher commits the index after merge)
+        run: |
+          cp dist/index.json "$RUNNER_TEMP/first.json"
+          cargo run --locked -p catalog-builder -- build
+          cmp "$RUNNER_TEMP/first.json" dist/index.json

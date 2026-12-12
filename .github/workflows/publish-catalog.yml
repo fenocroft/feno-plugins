@@ -1,0 +1,34 @@
+name: Publish catalog
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked
+      - run: |
+          CATALOG_GENERATED_AT=$(git log -1 --format=%cI) cargo run --locked -p catalog-builder -- build
+      - name: Commit catalog if changed
+        run: |
+          if ! git diff --quiet -- dist/index.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add dist/index.json
+            git commit -m 'Update catalog index'
+            git push
+          fi
+      - name: Notify website
+        env:
+          GH_TOKEN: ${{ secrets.FENOCROFT_PAGES_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::FENOCROFT_PAGES_DISPATCH_TOKEN is unset; website notification skipped"
+            exit 0
+          fi
+          gh api --method POST repos/fenocroft/fenocroft.github.io/dispatches -f event_type=catalog-updated

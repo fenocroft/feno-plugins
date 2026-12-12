@@ -1,0 +1,35 @@
+[plugin]
+id = "forgejo"
+name = "Forgejo & Gitea"
+tier = "official"
+repo_slug = "fenocroft/feno-mcp-forgejo"
+homepage = "https://github.com/fenocroft/feno-mcp-forgejo"
+description = "Forgejo and Gitea issues, pull requests, reviews, CI logs and events."
+categories = ["git-forge", "issue-tracker", "ci"]
+license = "Apache-2.0"
+version = "0.1.0"
+
+[capabilities]
+roles = ["tools", "mcp_events"]
+supports_live_edits = false
+events = ["issue.updated", "pull_request.updated", "pull_request.review_submitted", "action_run.completed"]
+mcp_protocol = "2026-07-28"
+
+[distribution]
+kind = "native_binary"
+pending_first_release = true
+binary_name = "feno-mcp-forgejo"
+apt_package = "feno-mcp-forgejo"
+rpm_package = "feno-mcp-forgejo"
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { FORGEJO_URL = "FENO_FORGEJO_URL", FORGEJO_TOKEN = "FENO_FORGEJO_TOKEN" }
+
+[policy_preset]
+readonly_tools = ["get_issue", "search_issues", "get_pr", "get_pr_diff", "get_ci_logs"]
+autonomous = ["mcp.forgejo.get_issue", "mcp.forgejo.search_issues", "mcp.forgejo.get_pr", "mcp.forgejo.get_pr_diff", "mcp.forgejo.get_ci_logs"]
+require_approval = ["mcp.forgejo.post_comment", "mcp.forgejo.create_or_update_pr", "mcp.forgejo.submit_pr_review"]
+deny = []

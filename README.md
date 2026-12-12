@@ -1,0 +1,7 @@
+# Feno plugin catalog
+
+Run `cargo test --locked`, `cargo run --locked -p catalog-builder -- validate`, and `cargo run --locked -p catalog-builder -- build` from the repository root. The checked-in `dist/index.json` is sorted by ID and flattens `[plugin]` into each entry. The publisher sets `CATALOG_GENERATED_AT` from the source commit timestamp. Local rebuilds preserve the checked-in timestamp, falling back to the Unix epoch without an existing index.
+
+`distribution.pending_first_release = true` means the listing is for discovery only. A version alone does not make it installable. First-party releases submit both architecture-specific SHA-256 pins and [measured schemas](schemas/tools/FORMAT.md) via the reusable release workflow. Review the preset against the implementation: only named read-only tools may be autonomous, and mutations require approval or denial. Reserved `feno_chat.*` tools are called by the orchestrator and excluded from model context costs. Third-party candidates require independent vetting and digest-pinned artifacts before activation.
+
+The schema checks structure; the builder also checks directory/ID consistency, unique IDs, official namespace and budget, pins, runtime isolation warnings, and release completeness. The publisher regenerates the index, commits changes, and sends `catalog-updated` to `fenocroft/fenocroft.github.io` using the `FENOCROFT_PAGES_DISPATCH_TOKEN` repository secret, which needs dispatch access to that repository.

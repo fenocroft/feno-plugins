@@ -1,0 +1,36 @@
+[plugin]
+id = "matrix"
+name = "Matrix"
+tier = "official"
+repo_slug = "fenocroft/feno-mcp-matrix"
+homepage = "https://github.com/fenocroft/feno-mcp-matrix"
+description = "Matrix ChatOps with threaded messages and reactions."
+categories = ["chatops"]
+license = "Apache-2.0"
+version = "0.1.0"
+
+[capabilities]
+roles = ["feno_chat"]
+supports_live_edits = true
+events = []
+chat_platform = "matrix"
+mcp_protocol = "2026-07-28"
+
+[distribution]
+kind = "native_binary"
+pending_first_release = true
+binary_name = "feno-mcp-matrix"
+apt_package = "feno-mcp-matrix"
+rpm_package = "feno-mcp-matrix"
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { MATRIX_HOMESERVER_URL = "FENO_MATRIX_HOMESERVER_URL", MATRIX_USER_ID = "FENO_MATRIX_USER_ID", MATRIX_ACCESS_TOKEN = "FENO_MATRIX_ACCESS_TOKEN" }
+
+[policy_preset]
+readonly_tools = []
+autonomous = []
+require_approval = []
+deny = []

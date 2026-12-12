@@ -1,0 +1,31 @@
+# Candidate only: upstream identity is informational, not a vetted or pinned release.
+[plugin]
+id = "atlassian"
+name = "MCP Atlassian"
+tier = "verified"
+homepage = "https://github.com/sooperset/mcp-atlassian"
+license = "MIT"
+description = "Access Jira issues and Confluence pages; includes write operations."
+categories = ["issue-tracker", "documentation"]
+
+[capabilities]
+roles = ["tools"]
+supports_live_edits = false
+events = []
+
+[distribution]
+kind = "container_stdio"
+pending_first_release = true
+container_args = []
+
+[config_template]
+transport = "stdio"
+args = []
+env_passthrough = []
+required_host_env = { JIRA_URL = "JIRA_URL", JIRA_USERNAME = "JIRA_USERNAME", JIRA_API_TOKEN = "JIRA_API_TOKEN" }
+
+[policy_preset]
+readonly_tools = []
+autonomous = []
+require_approval = ["mcp.atlassian.*"]
+deny = []
