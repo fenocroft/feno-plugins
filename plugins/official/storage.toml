@@ -26,7 +26,7 @@ rpm_package = "feno-mcp-storage"
 [config_template]
 transport = "stdio"
 args = []
-env_passthrough = ["PATH", "STORAGE_BACKEND", "STORAGE_ALLOW_WRITES", "TRUENAS_URL", "TRUENAS_API_KEY", "TRUENAS_CA_CERT_PATH", "TRUENAS_TLS_SHA256_FINGERPRINT"]
+env_passthrough = ["PATH", "STORAGE_BACKEND", "STORAGE_ALLOW_WRITES", "STORAGE_SMART_STATE_DIR", "STORAGE_CURSOR_KEY", "TRUENAS_URL", "TRUENAS_API_KEY", "TRUENAS_API_MODE", "TRUENAS_CA_CERT_PATH", "TRUENAS_TLS_SHA256_FINGERPRINT"]
 required_host_env = {}
 
 [policy_preset]

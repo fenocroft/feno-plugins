@@ -515,6 +515,7 @@
         "args": [],
         "env_passthrough": [
           "GRAFANA_ORG_ID",
+          "GRAFANA_CURSOR_KEY",
           "GRAFANA_WEBHOOK_BIND",
           "GRAFANA_WEBHOOK_SECRET"
         ],
@@ -929,8 +930,13 @@
           "PROXMOX_CA_CERT_PATH",
           "PROXMOX_TLS_SHA256_FINGERPRINT",
           "PROXMOX_PROTECTED_VMIDS",
+          "PROXMOX_SELF_VMID",
+          "PROXMOX_CURSOR_KEY",
           "PBS_URL",
-          "PBS_API_TOKEN"
+          "PBS_API_TOKEN",
+          "PBS_NODE",
+          "PBS_CA_CERT_PATH",
+          "PBS_TLS_SHA256_FINGERPRINT"
         ],
         "required_host_env": {
           "PROXMOX_API_TOKEN": "PROXMOX_API_TOKEN",
@@ -1174,8 +1180,11 @@
           "PATH",
           "STORAGE_BACKEND",
           "STORAGE_ALLOW_WRITES",
+          "STORAGE_SMART_STATE_DIR",
+          "STORAGE_CURSOR_KEY",
           "TRUENAS_URL",
           "TRUENAS_API_KEY",
+          "TRUENAS_API_MODE",
           "TRUENAS_CA_CERT_PATH",
           "TRUENAS_TLS_SHA256_FINGERPRINT"
         ],
@@ -1317,9 +1326,14 @@
           "TAILSCALE_API_KEY",
           "TAILSCALE_OAUTH_CLIENT_ID",
           "TAILSCALE_OAUTH_CLIENT_SECRET",
+          "TAILSCALE_LOCAL_SOCKET",
+          "TAILSCALE_ALLOW_MUTATIONS",
+          "TAILSCALE_CURSOR_KEY",
           "HEADSCALE_URL",
           "HEADSCALE_API_KEY",
-          "TAILSCALE_LOCAL_SOCKET"
+          "HEADSCALE_CA_CERT_PATH",
+          "HEADSCALE_PREAUTH_USER",
+          "HEADSCALE_DNS_SNAPSHOT"
         ],
         "required_host_env": {},
         "transport": "stdio"

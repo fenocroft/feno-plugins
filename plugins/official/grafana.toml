@@ -26,7 +26,7 @@ rpm_package = "feno-mcp-grafana"
 [config_template]
 transport = "stdio"
 args = []
-env_passthrough = ["GRAFANA_ORG_ID", "GRAFANA_WEBHOOK_BIND", "GRAFANA_WEBHOOK_SECRET"]
+env_passthrough = ["GRAFANA_ORG_ID", "GRAFANA_CURSOR_KEY", "GRAFANA_WEBHOOK_BIND", "GRAFANA_WEBHOOK_SECRET"]
 required_host_env = { GRAFANA_URL = "GRAFANA_URL", GRAFANA_TOKEN = "GRAFANA_TOKEN" }
 
 [policy_preset]
