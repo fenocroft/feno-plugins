@@ -15,18 +15,26 @@ supports_live_edits = false
 events = ["task.failed", "guest.unexpected_stop", "storage.high_usage"]
 mcp_protocol = "2026-07-28"
 tool_count = 6
+estimated_schema_tokens = 583
 
 [distribution]
 kind = "native_binary"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-proxmox"
 apt_package = "feno-mcp-proxmox"
 rpm_package = "feno-mcp-proxmox"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-proxmox/releases/download/v0.1.0/feno-mcp-proxmox-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "98f33e569bfd8fdfd5f75edcdde58185975b52bc4e9948b1ddb8248354626b55"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-proxmox/releases/download/v0.1.0/feno-mcp-proxmox-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "5609857d42a774fff5dddba45e6dbf209522b4147fcc4547f4972a4e1a82ea8e"
 [config_template]
 transport = "stdio"
 args = []
-env_passthrough = ["PROXMOX_CA_CERT_PATH", "PROXMOX_TLS_SHA256_FINGERPRINT", "PROXMOX_PROTECTED_VMIDS", "PBS_URL", "PBS_API_TOKEN"]
+env_passthrough = ["PROXMOX_CA_CERT_PATH", "PROXMOX_TLS_SHA256_FINGERPRINT", "PROXMOX_PROTECTED_VMIDS", "PROXMOX_SELF_VMID", "PROXMOX_CURSOR_KEY", "PBS_URL", "PBS_API_TOKEN", "PBS_NODE", "PBS_CA_CERT_PATH", "PBS_TLS_SHA256_FINGERPRINT"]
 required_host_env = { PROXMOX_URL = "PROXMOX_URL", PROXMOX_API_TOKEN = "PROXMOX_API_TOKEN" }
 
 [policy_preset]

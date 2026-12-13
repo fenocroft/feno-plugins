@@ -15,14 +15,22 @@ supports_live_edits = false
 events = ["state.matched", "automation.failed", "repairs.issue_created"]
 mcp_protocol = "2026-07-28"
 tool_count = 7
+estimated_schema_tokens = 651
 
 [distribution]
 kind = "native_binary"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-homeassistant"
 apt_package = "feno-mcp-homeassistant"
 rpm_package = "feno-mcp-homeassistant"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-homeassistant/releases/download/v0.1.0/feno-mcp-homeassistant-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "a5e7f62050078a238f9b9c0d943711840c1ec55eef51981a7269db2b533dc0a9"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-homeassistant/releases/download/v0.1.0/feno-mcp-homeassistant-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "242b736259364bd8177334e317eec3889d59d2f0166929f7acafb2f9c3beb2b9"
 [config_template]
 transport = "stdio"
 args = []

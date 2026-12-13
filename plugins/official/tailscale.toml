@@ -15,18 +15,26 @@ supports_live_edits = false
 events = ["device.offline", "device.pending_approval", "device.key_expiring_soon"]
 mcp_protocol = "2026-07-28"
 tool_count = 5
+estimated_schema_tokens = 356
 
 [distribution]
 kind = "native_binary"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-tailscale"
 apt_package = "feno-mcp-tailscale"
 rpm_package = "feno-mcp-tailscale"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-tailscale/releases/download/v0.1.0/feno-mcp-tailscale-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "15841581502b9b75c2421d26743793d816b21aa5a9a756a73ef094e4d3279743"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-tailscale/releases/download/v0.1.0/feno-mcp-tailscale-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "9b8bb018d80fbb7a077768c536eced83adf3842074d3ec7f78c9398bb4c45635"
 [config_template]
 transport = "stdio"
 args = []
-env_passthrough = ["TAILSCALE_DIALECT", "TAILSCALE_TAILNET", "TAILSCALE_API_KEY", "TAILSCALE_OAUTH_CLIENT_ID", "TAILSCALE_OAUTH_CLIENT_SECRET", "HEADSCALE_URL", "HEADSCALE_API_KEY", "TAILSCALE_LOCAL_SOCKET"]
+env_passthrough = ["TAILSCALE_DIALECT", "TAILSCALE_TAILNET", "TAILSCALE_API_KEY", "TAILSCALE_OAUTH_CLIENT_ID", "TAILSCALE_OAUTH_CLIENT_SECRET", "TAILSCALE_LOCAL_SOCKET", "TAILSCALE_ALLOW_MUTATIONS", "TAILSCALE_CURSOR_KEY", "HEADSCALE_URL", "HEADSCALE_API_KEY", "HEADSCALE_CA_CERT_PATH", "HEADSCALE_PREAUTH_USER", "HEADSCALE_DNS_SNAPSHOT"]
 required_host_env = {}
 
 [policy_preset]

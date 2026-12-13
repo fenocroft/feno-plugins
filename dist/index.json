@@ -495,6 +495,7 @@
     },
     {
       "capabilities": {
+        "estimated_schema_tokens": 617,
         "events": [
           "alert.firing",
           "alert.resolved"
@@ -515,6 +516,7 @@
         "args": [],
         "env_passthrough": [
           "GRAFANA_ORG_ID",
+          "GRAFANA_CURSOR_KEY",
           "GRAFANA_WEBHOOK_BIND",
           "GRAFANA_WEBHOOK_SECRET"
         ],
@@ -527,9 +529,19 @@
       "description": "Grafana dashboard, metrics, logs and alert inspection.",
       "distribution": {
         "apt_package": "feno-mcp-grafana",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "d7697391a014fa26b5aae1d949f43af27d33c731b34f8b0d406ff115d3068d8e",
+            "url": "https://github.com/fenocroft/feno-mcp-grafana/releases/download/v0.1.0/feno-mcp-grafana-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "309d94824177b42c955bc4593b4f27ea5605edc6c461ecb36e1de599d6c4681f",
+            "url": "https://github.com/fenocroft/feno-mcp-grafana/releases/download/v0.1.0/feno-mcp-grafana-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-grafana",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-grafana"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-grafana",
@@ -562,6 +574,7 @@
     },
     {
       "capabilities": {
+        "estimated_schema_tokens": 651,
         "events": [
           "state.matched",
           "automation.failed",
@@ -595,9 +608,19 @@
       "description": "Home Assistant entity inspection, automation diagnostics and service control.",
       "distribution": {
         "apt_package": "feno-mcp-homeassistant",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "242b736259364bd8177334e317eec3889d59d2f0166929f7acafb2f9c3beb2b9",
+            "url": "https://github.com/fenocroft/feno-mcp-homeassistant/releases/download/v0.1.0/feno-mcp-homeassistant-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "a5e7f62050078a238f9b9c0d943711840c1ec55eef51981a7269db2b533dc0a9",
+            "url": "https://github.com/fenocroft/feno-mcp-homeassistant/releases/download/v0.1.0/feno-mcp-homeassistant-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-homeassistant",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-homeassistant"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-homeassistant",
@@ -906,6 +929,7 @@
     },
     {
       "capabilities": {
+        "estimated_schema_tokens": 583,
         "events": [
           "task.failed",
           "guest.unexpected_stop",
@@ -929,8 +953,13 @@
           "PROXMOX_CA_CERT_PATH",
           "PROXMOX_TLS_SHA256_FINGERPRINT",
           "PROXMOX_PROTECTED_VMIDS",
+          "PROXMOX_SELF_VMID",
+          "PROXMOX_CURSOR_KEY",
           "PBS_URL",
-          "PBS_API_TOKEN"
+          "PBS_API_TOKEN",
+          "PBS_NODE",
+          "PBS_CA_CERT_PATH",
+          "PBS_TLS_SHA256_FINGERPRINT"
         ],
         "required_host_env": {
           "PROXMOX_API_TOKEN": "PROXMOX_API_TOKEN",
@@ -941,9 +970,19 @@
       "description": "Proxmox VE cluster, guest and backup inspection and scoped guest management.",
       "distribution": {
         "apt_package": "feno-mcp-proxmox",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "5609857d42a774fff5dddba45e6dbf209522b4147fcc4547f4972a4e1a82ea8e",
+            "url": "https://github.com/fenocroft/feno-mcp-proxmox/releases/download/v0.1.0/feno-mcp-proxmox-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "98f33e569bfd8fdfd5f75edcdde58185975b52bc4e9948b1ddb8248354626b55",
+            "url": "https://github.com/fenocroft/feno-mcp-proxmox/releases/download/v0.1.0/feno-mcp-proxmox-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-proxmox",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-proxmox"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-proxmox",
@@ -1151,6 +1190,7 @@
     },
     {
       "capabilities": {
+        "estimated_schema_tokens": 433,
         "events": [
           "pool.degraded_or_errors",
           "disk.smart_warning",
@@ -1174,8 +1214,11 @@
           "PATH",
           "STORAGE_BACKEND",
           "STORAGE_ALLOW_WRITES",
+          "STORAGE_SMART_STATE_DIR",
+          "STORAGE_CURSOR_KEY",
           "TRUENAS_URL",
           "TRUENAS_API_KEY",
+          "TRUENAS_API_MODE",
           "TRUENAS_CA_CERT_PATH",
           "TRUENAS_TLS_SHA256_FINGERPRINT"
         ],
@@ -1185,9 +1228,19 @@
       "description": "TrueNAS and local ZFS and SMART health inspection.",
       "distribution": {
         "apt_package": "feno-mcp-storage",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "5aaadbac67a6de0f6e301981fbd3a7b59a976745d4eda82dd7f19c9aac6ca23a",
+            "url": "https://github.com/fenocroft/feno-mcp-storage/releases/download/v0.1.0/feno-mcp-storage-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "ee76b1cb6475c1403076d951f15a6ee56c574cbdc0d81b366cdc2304616040ff",
+            "url": "https://github.com/fenocroft/feno-mcp-storage/releases/download/v0.1.0/feno-mcp-storage-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-storage",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-storage"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-storage",
@@ -1292,6 +1345,7 @@
     },
     {
       "capabilities": {
+        "estimated_schema_tokens": 356,
         "events": [
           "device.offline",
           "device.pending_approval",
@@ -1317,9 +1371,14 @@
           "TAILSCALE_API_KEY",
           "TAILSCALE_OAUTH_CLIENT_ID",
           "TAILSCALE_OAUTH_CLIENT_SECRET",
+          "TAILSCALE_LOCAL_SOCKET",
+          "TAILSCALE_ALLOW_MUTATIONS",
+          "TAILSCALE_CURSOR_KEY",
           "HEADSCALE_URL",
           "HEADSCALE_API_KEY",
-          "TAILSCALE_LOCAL_SOCKET"
+          "HEADSCALE_CA_CERT_PATH",
+          "HEADSCALE_PREAUTH_USER",
+          "HEADSCALE_DNS_SNAPSHOT"
         ],
         "required_host_env": {},
         "transport": "stdio"
@@ -1327,9 +1386,19 @@
       "description": "Tailscale and Headscale device, route and access inspection.",
       "distribution": {
         "apt_package": "feno-mcp-tailscale",
+        "archives": {
+          "aarch64-unknown-linux-musl": {
+            "sha256": "9b8bb018d80fbb7a077768c536eced83adf3842074d3ec7f78c9398bb4c45635",
+            "url": "https://github.com/fenocroft/feno-mcp-tailscale/releases/download/v0.1.0/feno-mcp-tailscale-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+          },
+          "x86_64-unknown-linux-musl": {
+            "sha256": "15841581502b9b75c2421d26743793d816b21aa5a9a756a73ef094e4d3279743",
+            "url": "https://github.com/fenocroft/feno-mcp-tailscale/releases/download/v0.1.0/feno-mcp-tailscale-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+          }
+        },
         "binary_name": "feno-mcp-tailscale",
         "kind": "native_binary",
-        "pending_first_release": true,
+        "pending_first_release": false,
         "rpm_package": "feno-mcp-tailscale"
       },
       "homepage": "https://github.com/fenocroft/feno-mcp-tailscale",

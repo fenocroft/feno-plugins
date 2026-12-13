@@ -15,18 +15,26 @@ supports_live_edits = false
 events = ["pool.degraded_or_errors", "disk.smart_warning", "replication_or_alert.failed"]
 mcp_protocol = "2026-07-28"
 tool_count = 5
+estimated_schema_tokens = 433
 
 [distribution]
 kind = "native_binary"
-pending_first_release = true
+pending_first_release = false
 binary_name = "feno-mcp-storage"
 apt_package = "feno-mcp-storage"
 rpm_package = "feno-mcp-storage"
 
+[distribution.archives.x86_64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-storage/releases/download/v0.1.0/feno-mcp-storage-v0.1.0-x86_64-unknown-linux-musl.tar.zst"
+sha256 = "ee76b1cb6475c1403076d951f15a6ee56c574cbdc0d81b366cdc2304616040ff"
+
+[distribution.archives.aarch64-unknown-linux-musl]
+url = "https://github.com/fenocroft/feno-mcp-storage/releases/download/v0.1.0/feno-mcp-storage-v0.1.0-aarch64-unknown-linux-musl.tar.zst"
+sha256 = "5aaadbac67a6de0f6e301981fbd3a7b59a976745d4eda82dd7f19c9aac6ca23a"
 [config_template]
 transport = "stdio"
 args = []
-env_passthrough = ["PATH", "STORAGE_BACKEND", "STORAGE_ALLOW_WRITES", "TRUENAS_URL", "TRUENAS_API_KEY", "TRUENAS_CA_CERT_PATH", "TRUENAS_TLS_SHA256_FINGERPRINT"]
+env_passthrough = ["PATH", "STORAGE_BACKEND", "STORAGE_ALLOW_WRITES", "STORAGE_SMART_STATE_DIR", "STORAGE_CURSOR_KEY", "TRUENAS_URL", "TRUENAS_API_KEY", "TRUENAS_API_MODE", "TRUENAS_CA_CERT_PATH", "TRUENAS_TLS_SHA256_FINGERPRINT"]
 required_host_env = {}
 
 [policy_preset]
