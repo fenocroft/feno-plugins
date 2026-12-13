@@ -495,11 +495,17 @@
     },
     {
       "capabilities": {
-        "events": [],
-        "roles": [
-          "tools"
+        "events": [
+          "alert.firing",
+          "alert.resolved"
         ],
-        "supports_live_edits": false
+        "mcp_protocol": "2026-07-28",
+        "roles": [
+          "tools",
+          "mcp_events"
+        ],
+        "supports_live_edits": false,
+        "tool_count": 6
       },
       "categories": [
         "observability",
@@ -507,34 +513,120 @@
       ],
       "config_template": {
         "args": [],
-        "env_passthrough": [],
+        "env_passthrough": [
+          "GRAFANA_ORG_ID",
+          "GRAFANA_WEBHOOK_BIND",
+          "GRAFANA_WEBHOOK_SECRET"
+        ],
         "required_host_env": {
-          "GRAFANA_SERVICE_ACCOUNT_TOKEN": "GRAFANA_SERVICE_ACCOUNT_TOKEN",
+          "GRAFANA_TOKEN": "GRAFANA_TOKEN",
           "GRAFANA_URL": "GRAFANA_URL"
         },
         "transport": "stdio"
       },
-      "description": "Inspect Grafana dashboards and data sources; upstream also exposes write operations.",
+      "description": "Grafana dashboard, metrics, logs and alert inspection.",
       "distribution": {
-        "container_args": [
-          "--disable-write"
-        ],
-        "kind": "container_stdio",
-        "pending_first_release": true
+        "apt_package": "feno-mcp-grafana",
+        "binary_name": "feno-mcp-grafana",
+        "kind": "native_binary",
+        "pending_first_release": true,
+        "rpm_package": "feno-mcp-grafana"
       },
-      "homepage": "https://github.com/grafana/mcp-grafana",
+      "homepage": "https://github.com/fenocroft/feno-mcp-grafana",
       "id": "grafana",
       "license": "Apache-2.0",
-      "name": "Grafana MCP",
+      "name": "Grafana",
       "policy_preset": {
-        "autonomous": [],
+        "autonomous": [
+          "mcp.grafana.list_datasources_and_dashboards",
+          "mcp.grafana.get_dashboard_queries",
+          "mcp.grafana.query_metrics",
+          "mcp.grafana.query_logs",
+          "mcp.grafana.list_alerts"
+        ],
         "deny": [],
-        "readonly_tools": [],
+        "readonly_tools": [
+          "list_datasources_and_dashboards",
+          "get_dashboard_queries",
+          "query_metrics",
+          "query_logs",
+          "list_alerts"
+        ],
         "require_approval": [
-          "mcp.grafana.*"
+          "mcp.grafana.manage_silence_or_annotation"
         ]
       },
-      "tier": "verified"
+      "repo_slug": "fenocroft/feno-mcp-grafana",
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": {
+        "events": [
+          "state.matched",
+          "automation.failed",
+          "repairs.issue_created"
+        ],
+        "mcp_protocol": "2026-07-28",
+        "roles": [
+          "tools",
+          "mcp_events"
+        ],
+        "supports_live_edits": false,
+        "tool_count": 7
+      },
+      "categories": [
+        "automation",
+        "monitoring"
+      ],
+      "config_template": {
+        "args": [],
+        "env_passthrough": [
+          "HA_ALLOW_DOMAINS",
+          "HA_ALLOW_SENSITIVE_ENTITIES",
+          "HA_CA_CERT_PATH"
+        ],
+        "required_host_env": {
+          "HA_TOKEN": "HA_TOKEN",
+          "HA_URL": "HA_URL"
+        },
+        "transport": "stdio"
+      },
+      "description": "Home Assistant entity inspection, automation diagnostics and service control.",
+      "distribution": {
+        "apt_package": "feno-mcp-homeassistant",
+        "binary_name": "feno-mcp-homeassistant",
+        "kind": "native_binary",
+        "pending_first_release": true,
+        "rpm_package": "feno-mcp-homeassistant"
+      },
+      "homepage": "https://github.com/fenocroft/feno-mcp-homeassistant",
+      "id": "homeassistant",
+      "license": "Apache-2.0",
+      "name": "Home Assistant",
+      "policy_preset": {
+        "autonomous": [
+          "mcp.homeassistant.search_entities",
+          "mcp.homeassistant.get_entity_history",
+          "mcp.homeassistant.get_error_log_and_traces",
+          "mcp.homeassistant.render_template"
+        ],
+        "deny": [],
+        "readonly_tools": [
+          "search_entities",
+          "get_entity_history",
+          "get_error_log_and_traces",
+          "render_template"
+        ],
+        "require_approval": [
+          "mcp.homeassistant.call_service",
+          "mcp.homeassistant.manage_automation",
+          "mcp.homeassistant.send_notification"
+        ]
+      },
+      "repo_slug": "fenocroft/feno-mcp-homeassistant",
+      "tier": "official",
+      "version": "0.1.0"
     },
     {
       "capabilities": {
@@ -814,6 +906,75 @@
     },
     {
       "capabilities": {
+        "events": [
+          "task.failed",
+          "guest.unexpected_stop",
+          "storage.high_usage"
+        ],
+        "mcp_protocol": "2026-07-28",
+        "roles": [
+          "tools",
+          "mcp_events"
+        ],
+        "supports_live_edits": false,
+        "tool_count": 6
+      },
+      "categories": [
+        "infrastructure",
+        "monitoring"
+      ],
+      "config_template": {
+        "args": [],
+        "env_passthrough": [
+          "PROXMOX_CA_CERT_PATH",
+          "PROXMOX_TLS_SHA256_FINGERPRINT",
+          "PROXMOX_PROTECTED_VMIDS",
+          "PBS_URL",
+          "PBS_API_TOKEN"
+        ],
+        "required_host_env": {
+          "PROXMOX_API_TOKEN": "PROXMOX_API_TOKEN",
+          "PROXMOX_URL": "PROXMOX_URL"
+        },
+        "transport": "stdio"
+      },
+      "description": "Proxmox VE cluster, guest and backup inspection and scoped guest management.",
+      "distribution": {
+        "apt_package": "feno-mcp-proxmox",
+        "binary_name": "feno-mcp-proxmox",
+        "kind": "native_binary",
+        "pending_first_release": true,
+        "rpm_package": "feno-mcp-proxmox"
+      },
+      "homepage": "https://github.com/fenocroft/feno-mcp-proxmox",
+      "id": "proxmox",
+      "license": "Apache-2.0",
+      "name": "Proxmox",
+      "policy_preset": {
+        "autonomous": [
+          "mcp.proxmox.cluster_and_node_summary",
+          "mcp.proxmox.list_guests",
+          "mcp.proxmox.inspect_guest_and_snapshots",
+          "mcp.proxmox.get_task_or_backup_log"
+        ],
+        "deny": [],
+        "readonly_tools": [
+          "cluster_and_node_summary",
+          "list_guests",
+          "inspect_guest_and_snapshots",
+          "get_task_or_backup_log"
+        ],
+        "require_approval": [
+          "mcp.proxmox.create_snapshot",
+          "mcp.proxmox.manage_guest_power"
+        ]
+      },
+      "repo_slug": "fenocroft/feno-mcp-proxmox",
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": {
         "events": [],
         "roles": [
           "tools"
@@ -990,6 +1151,73 @@
     },
     {
       "capabilities": {
+        "events": [
+          "pool.degraded_or_errors",
+          "disk.smart_warning",
+          "replication_or_alert.failed"
+        ],
+        "mcp_protocol": "2026-07-28",
+        "roles": [
+          "tools",
+          "mcp_events"
+        ],
+        "supports_live_edits": false,
+        "tool_count": 5
+      },
+      "categories": [
+        "infrastructure",
+        "monitoring"
+      ],
+      "config_template": {
+        "args": [],
+        "env_passthrough": [
+          "PATH",
+          "STORAGE_BACKEND",
+          "STORAGE_ALLOW_WRITES",
+          "TRUENAS_URL",
+          "TRUENAS_API_KEY",
+          "TRUENAS_CA_CERT_PATH",
+          "TRUENAS_TLS_SHA256_FINGERPRINT"
+        ],
+        "required_host_env": {},
+        "transport": "stdio"
+      },
+      "description": "TrueNAS and local ZFS and SMART health inspection.",
+      "distribution": {
+        "apt_package": "feno-mcp-storage",
+        "binary_name": "feno-mcp-storage",
+        "kind": "native_binary",
+        "pending_first_release": true,
+        "rpm_package": "feno-mcp-storage"
+      },
+      "homepage": "https://github.com/fenocroft/feno-mcp-storage",
+      "id": "storage",
+      "license": "Apache-2.0",
+      "name": "Storage",
+      "policy_preset": {
+        "autonomous": [
+          "mcp.storage.list_pools_and_vdevs",
+          "mcp.storage.check_disks_smart",
+          "mcp.storage.list_datasets_and_snapshots",
+          "mcp.storage.list_nas_alerts_and_shares"
+        ],
+        "deny": [],
+        "readonly_tools": [
+          "list_pools_and_vdevs",
+          "check_disks_smart",
+          "list_datasets_and_snapshots",
+          "list_nas_alerts_and_shares"
+        ],
+        "require_approval": [
+          "mcp.storage.create_zfs_snapshot_or_scrub"
+        ]
+      },
+      "repo_slug": "fenocroft/feno-mcp-storage",
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": {
         "estimated_schema_tokens": 333,
         "events": [
           "unit.failed",
@@ -1059,6 +1287,73 @@
         ]
       },
       "repo_slug": "fenocroft/feno-mcp-systemd",
+      "tier": "official",
+      "version": "0.1.0"
+    },
+    {
+      "capabilities": {
+        "events": [
+          "device.offline",
+          "device.pending_approval",
+          "device.key_expiring_soon"
+        ],
+        "mcp_protocol": "2026-07-28",
+        "roles": [
+          "tools",
+          "mcp_events"
+        ],
+        "supports_live_edits": false,
+        "tool_count": 5
+      },
+      "categories": [
+        "networking",
+        "monitoring"
+      ],
+      "config_template": {
+        "args": [],
+        "env_passthrough": [
+          "TAILSCALE_DIALECT",
+          "TAILSCALE_TAILNET",
+          "TAILSCALE_API_KEY",
+          "TAILSCALE_OAUTH_CLIENT_ID",
+          "TAILSCALE_OAUTH_CLIENT_SECRET",
+          "HEADSCALE_URL",
+          "HEADSCALE_API_KEY",
+          "TAILSCALE_LOCAL_SOCKET"
+        ],
+        "required_host_env": {},
+        "transport": "stdio"
+      },
+      "description": "Tailscale and Headscale device, route and access inspection.",
+      "distribution": {
+        "apt_package": "feno-mcp-tailscale",
+        "binary_name": "feno-mcp-tailscale",
+        "kind": "native_binary",
+        "pending_first_release": true,
+        "rpm_package": "feno-mcp-tailscale"
+      },
+      "homepage": "https://github.com/fenocroft/feno-mcp-tailscale",
+      "id": "tailscale",
+      "license": "Apache-2.0",
+      "name": "Tailscale & Headscale",
+      "policy_preset": {
+        "autonomous": [
+          "mcp.tailscale.list_devices",
+          "mcp.tailscale.inspect_device_and_routes",
+          "mcp.tailscale.get_dns_and_acl_summary"
+        ],
+        "deny": [],
+        "readonly_tools": [
+          "list_devices",
+          "inspect_device_and_routes",
+          "get_dns_and_acl_summary"
+        ],
+        "require_approval": [
+          "mcp.tailscale.authorize_or_tag_device",
+          "mcp.tailscale.revoke_or_disable_key"
+        ]
+      },
+      "repo_slug": "fenocroft/feno-mcp-tailscale",
       "tier": "official",
       "version": "0.1.0"
     },
