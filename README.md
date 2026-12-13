@@ -4,9 +4,9 @@ Run `cargo test --locked`, `cargo run --locked -p catalog-builder -- validate`, 
 
 `distribution.pending_first_release = true` means the listing is for discovery only. A version alone does not make it installable. First-party releases submit both architecture-specific SHA-256 pins and [measured schemas](schemas/tools/FORMAT.md) via the reusable release workflow. Review the preset against the implementation: only named read-only tools may be autonomous, and mutations require approval or denial. Reserved `feno_chat.*` tools are called by the orchestrator and excluded from model context costs. Third-party candidates require independent vetting and digest-pinned artifacts before activation.
 
-### Homelab connectors (pending first release)
+### Homelab connectors
 
-Home Assistant, Grafana, Proxmox, storage and Tailscale are native-only discovery listings. Their advertised tools, events and policies follow the handoffs; audit the actual release schemas and safety guards before activation. Grafana replaces the former third-party candidate under the same ID: existing configurations and credentials must be reviewed.
+Home Assistant, Grafana, Proxmox, storage and Tailscale have native-only v0.1.0 releases with pinned Linux archives and measured tool schemas. Grafana replaces the former third-party candidate under the same ID: existing configurations and credentials must be reviewed.
 
 - **homeassistant:** set `HA_URL` and `HA_TOKEN`. Optional: `HA_ALLOW_DOMAINS`, `HA_ALLOW_SENSITIVE_ENTITIES`, `HA_CA_CERT_PATH`. Sensitive physical-security entities remain blocked unless explicitly opted in; service calls, automation changes and notifications require approval. Automations, scenes and scripts can themselves act beyond direct target restrictions; treat their configuration as trusted.
 - **grafana:** set `GRAFANA_URL` and `GRAFANA_TOKEN`; optional `GRAFANA_ORG_ID` and `GRAFANA_CURSOR_KEY`. Configure `GRAFANA_WEBHOOK_BIND` and `GRAFANA_WEBHOOK_SECRET` together to enable webhooks. Use a Viewer token for reads; alert writes need additional privileges and approval.
