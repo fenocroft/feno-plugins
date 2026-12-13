@@ -8,6 +8,16 @@ use std::{
 
 type Result<T> = std::result::Result<T, String>;
 
+fn schema_budget(id: &str) -> u64 {
+    match id {
+        "homeassistant" => 900,
+        "grafana" | "proxmox" => 920,
+        "storage" => 820,
+        "tailscale" => 780,
+        _ => 1500,
+    }
+}
+
 fn validate_manifest(v: &Value, tier: &str, filename: &str) -> Result<()> {
     let p = &v["plugin"];
     let id = p["id"].as_str().ok_or("missing id")?;
@@ -19,12 +29,13 @@ fn validate_manifest(v: &Value, tier: &str, filename: &str) -> Result<()> {
         if slug != format!("fenocroft/feno-mcp-{id}") {
             return Err("official repo_slug must equal fenocroft/feno-mcp-{id}".into());
         }
+        let limit = schema_budget(id);
         if v["capabilities"]["estimated_schema_tokens"]
             .as_u64()
             .unwrap_or(0)
-            > 2500
+            > limit
         {
-            return Err("official schema token budget exceeds 2500".into());
+            return Err(format!("official schema token budget exceeds {limit}"));
         }
     }
     let caps = &v["capabilities"];
@@ -143,9 +154,10 @@ fn audit_snapshot(v: &Value, text: &str) -> Result<()> {
         .map_err(|e| e.to_string())?
         .len()
         .div_ceil(4) as u64;
-    if tokens > 1500 {
+    let limit = schema_budget(v["plugin"]["id"].as_str().unwrap_or(""));
+    if tokens > limit {
         return Err(format!(
-            "snapshot schema budget exceeds release helper limit: {tokens} > 1500"
+            "snapshot schema budget exceeds limit: {tokens} > {limit}"
         ));
     }
     let caps = &v["capabilities"];
@@ -410,6 +422,34 @@ mod tests {
         assert!(check(&entry).is_err());
     }
 
+    #[test]
+    fn homelab_budgets_enforce_manifest_and_snapshot_boundaries() {
+        for (id, limit) in [
+            ("homeassistant", 900),
+            ("grafana", 920),
+            ("proxmox", 920),
+            ("storage", 820),
+            ("tailscale", 780),
+        ] {
+            let mut v = sample();
+            v["plugin"]["id"] = json!(id);
+            v["plugin"]["repo_slug"] = json!(format!("fenocroft/feno-mcp-{id}"));
+            v["capabilities"]["estimated_schema_tokens"] = json!(limit);
+            assert!(validate_manifest(&v, "official", id).is_ok());
+            v["capabilities"]["estimated_schema_tokens"] = json!(limit + 1);
+            assert!(validate_manifest(&v, "official", id).is_err());
+            let make_snapshot = |padding: usize| {
+                json!([{"name":"read", "inputSchema":{}, "annotations":{"readOnlyHint":true}, "description":"x".repeat(padding)}]).to_string()
+            };
+            let base = make_snapshot(0).len();
+            let snapshot = make_snapshot(limit as usize * 4 - base);
+            v["capabilities"]["tool_count"] = json!(1);
+            v["capabilities"]["estimated_schema_tokens"] = json!(limit);
+            assert!(audit_snapshot(&v, &snapshot).is_ok());
+            let over = make_snapshot(limit as usize * 4 - base + 1);
+            assert!(audit_snapshot(&v, &over).unwrap_err().contains("budget"));
+        }
+    }
     #[test]
     fn namespace_budget_and_pins() {
         let mut v = sample();

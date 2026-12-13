@@ -4,6 +4,18 @@ Run `cargo test --locked`, `cargo run --locked -p catalog-builder -- validate`, 
 
 `distribution.pending_first_release = true` means the listing is for discovery only. A version alone does not make it installable. First-party releases submit both architecture-specific SHA-256 pins and [measured schemas](schemas/tools/FORMAT.md) via the reusable release workflow. Review the preset against the implementation: only named read-only tools may be autonomous, and mutations require approval or denial. Reserved `feno_chat.*` tools are called by the orchestrator and excluded from model context costs. Third-party candidates require independent vetting and digest-pinned artifacts before activation.
 
+### Homelab connectors (pending first release)
+
+Home Assistant, Grafana, Proxmox, storage and Tailscale are native-only discovery listings. Their advertised tools, events and policies follow the handoffs; audit the actual release schemas and safety guards before activation. Grafana replaces the former third-party candidate under the same ID: existing configurations and credentials must be reviewed.
+
+- **homeassistant:** set `HA_URL` and `HA_TOKEN`. Optional: `HA_ALLOW_DOMAINS`, `HA_ALLOW_SENSITIVE_ENTITIES`, `HA_CA_CERT_PATH`. Sensitive physical-security entities remain blocked unless explicitly opted in; service calls, automation changes and notifications require approval.
+- **grafana:** set `GRAFANA_URL` and `GRAFANA_TOKEN`; optional `GRAFANA_ORG_ID`, `GRAFANA_WEBHOOK_BIND` and `GRAFANA_WEBHOOK_SECRET`. Use a Viewer token for reads; alert writes need additional privileges and approval.
+- **proxmox:** set `PROXMOX_URL` and `PROXMOX_API_TOKEN`; optional `PROXMOX_CA_CERT_PATH`, `PROXMOX_TLS_SHA256_FINGERPRINT`, `PROXMOX_PROTECTED_VMIDS`, and the paired `PBS_URL`/`PBS_API_TOKEN`. Protect critical guests explicitly; snapshots and power changes require approval.
+- **storage:** `STORAGE_BACKEND` selects `auto`, `local`, `truenas`, or `both`. TrueNAS needs `TRUENAS_URL` and `TRUENAS_API_KEY`, optionally `TRUENAS_CA_CERT_PATH` or `TRUENAS_TLS_SHA256_FINGERPRINT`; local mode needs appropriate ZFS/SMART commands and permissions. `STORAGE_ALLOW_WRITES` explicitly enables snapshot/scrub operations, which also require approval; leave it unset for read-only operation.
+- **tailscale:** `TAILSCALE_DIALECT` selects `tailscale` (default) or `headscale`. For Tailscale set `TAILSCALE_API_KEY` **or** both `TAILSCALE_OAUTH_CLIENT_ID` and `TAILSCALE_OAUTH_CLIENT_SECRET`; `TAILSCALE_TAILNET` defaults to `-`. Headscale uses `HEADSCALE_URL` and `HEADSCALE_API_KEY`. `TAILSCALE_LOCAL_SOCKET` is optional. Device and key changes require approval.
+
+Optional variables, including backend-specific secrets, are passed through only when configured on the host; they are not all required simultaneously. Protect daemon environment secrets. Handoff schema budgets are 900, 920, 920, 820 and 780 tokens respectively, enforced on measured snapshots as well as declared metrics.
+
 The schema checks structure; the builder also checks directory/ID consistency, unique IDs, official namespace and budget, pins, runtime isolation warnings, and release completeness. The publisher regenerates the index, commits changes, and sends `catalog-updated` to `fenocroft/fenocroft.github.io` using the `FENOCROFT_PAGES_DISPATCH_TOKEN` repository secret, which needs dispatch access to that repository.
 
 ## Native and container delivery
